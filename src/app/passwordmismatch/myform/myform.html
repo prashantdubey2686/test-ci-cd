@@ -1,0 +1,59 @@
+<form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+  <div>
+    <label>Username</label>
+    <input
+      type="text"
+      formControlName="username">
+
+    <div *ngIf="f['username'].touched && f['username'].invalid">
+      Username is required.
+    </div>
+  </div>
+
+  <br>
+
+  <div>
+    <label>Password</label>
+    <input
+      type="password"
+      formControlName="password">
+
+    <div *ngIf="f['password'].touched && f['password'].hasError('required')">
+      Password is required.
+    </div>
+
+    <div *ngIf="f['password'].touched && f['password'].hasError('minlength')">
+      Minimum 6 characters required.
+    </div>
+  </div>
+
+  <br>
+
+  <div>
+    <label>Confirm Password</label>
+    <input
+      type="password"
+      formControlName="confirmPassword">
+
+    <div *ngIf="f['confirmPassword'].touched && f['confirmPassword'].hasError('required')">
+      Confirm Password is required.
+    </div>
+
+    <!-- Password Mismatch -->
+   <div
+  *ngIf="
+    registerForm.errors?.['passwordMismatch'] &&
+    f['confirmPassword'].touched
+  "
+  style="color:red">
+  Passwords do not match.
+</div>
+
+  </div>
+
+  <br>
+
+  <button type="submit">Register</button>
+
+</form>

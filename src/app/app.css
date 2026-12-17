@@ -1,0 +1,75 @@
+/* Layout container spanning full viewport height */
+.full-screen-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 90vh;
+  width: 90vw;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* Pushes the input control block down to the very bottom */
+.content-area {
+  flex: 1; 
+  overflow-y: auto;
+}
+
+/* Bottom wrapper spanning full screen width */
+.bottom-controls {
+  width: 100%;
+  padding: 16px; /* Inner padding around inputs */
+  box-sizing: border-box;
+  background-color: #ffffff; /* Keeps background solid over content */
+  border-top: 1px solid #e0e0e0;
+}
+
+/* Big full-width input */
+.full-width-input {
+  width: 70%;
+  height: 50px;
+  padding: 12px;
+  font-size: 16px;
+  margin-bottom: 10px; /* 10px spacing above button */
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-right: 10px; /* Space between input and button */
+}
+
+/* Big full-width send button */
+.bottom-send-btn {
+  width: 20%;
+  height: 48px;
+  font-size: 16px;
+  font-weight: bold;
+  background-color: #52eb94;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.bottom-send-btn:hover {
+  background-color: hsl(146, 100%, 35%);
+}
+
+
+.user-message{
+    background-color: #52a6eb;
+    color: rgb(54, 33, 189);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    max-width: 70%;
+    align-self: flex-end; /* Aligns user messages to the right */
+}
+
+.assistant-message{
+    background-color: #6fefa9;
+    color: rgb(4, 141, 79);
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    max-width: 70%;
+    align-self: flex-start; /* Aligns user messages to the right */
+}
