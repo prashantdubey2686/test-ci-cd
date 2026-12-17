@@ -11,4 +11,8 @@ jobs:
           node-version: '22.x'
           cache: 'npm'
       - run: npm ci
+      - name: Create production environment file
+        run: |
+          mkdir -p src/environments
+          echo "export const environment = { production: true };" > src/environments/environment.production.ts
       - run: npm run build
